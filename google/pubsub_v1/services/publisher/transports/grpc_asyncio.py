@@ -36,7 +36,7 @@ from .base import PublisherTransport, DEFAULT_CLIENT_INFO
 from .grpc import PublisherGrpcTransport
 
 
-class PublisherGrpcAsyncIOTransport(PublisherTransport):
+class PublisherGrpcAsyncIOTransport():
     """gRPC AsyncIO backend transport for Publisher.
 
     The service that an application uses to manipulate topics,
