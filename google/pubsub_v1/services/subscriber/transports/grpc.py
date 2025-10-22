@@ -328,32 +328,6 @@ class SubscriberGrpcTransport(SubscriberTransport):
         return self._stubs["update_subscription"]
 
     @property
-    def list_subscriptions(
-        self,
-    ) -> Callable[[pubsub.ListSubscriptionsRequest], pubsub.ListSubscriptionsResponse]:
-        r"""Return a callable for the list subscriptions method over gRPC.
-
-        Lists matching subscriptions.
-
-        Returns:
-            Callable[[~.ListSubscriptionsRequest],
-                    ~.ListSubscriptionsResponse]:
-                A function that, when called, will call the underlying RPC
-                on the server.
-        """
-        # Generate a "stub function" on-the-fly which will actually make
-        # the request.
-        # gRPC handles serialization and deserialization, so we just need
-        # to pass in the functions for each.
-        if "list_subscriptions" not in self._stubs:
-            self._stubs["list_subscriptions"] = self.grpc_channel.unary_unary(
-                "/google.pubsub.v1.Subscriber/ListSubscriptions",
-                request_serializer=pubsub.ListSubscriptionsRequest.serialize,
-                response_deserializer=pubsub.ListSubscriptionsResponse.deserialize,
-            )
-        return self._stubs["list_subscriptions"]
-
-    @property
     def delete_subscription(
         self,
     ) -> Callable[[pubsub.DeleteSubscriptionRequest], empty.Empty]:
@@ -596,50 +570,6 @@ class SubscriberGrpcTransport(SubscriberTransport):
                 response_deserializer=pubsub.ListSnapshotsResponse.deserialize,
             )
         return self._stubs["list_snapshots"]
-
-    @property
-    def create_snapshot(
-        self,
-    ) -> Callable[[pubsub.CreateSnapshotRequest], pubsub.Snapshot]:
-        r"""Return a callable for the create snapshot method over gRPC.
-
-        Creates a snapshot from the requested subscription. Snapshots
-        are used in
-        `Seek <https://cloud.google.com/pubsub/docs/replay-overview>`__
-        operations, which allow you to manage message acknowledgments in
-        bulk. That is, you can set the acknowledgment state of messages
-        in an existing subscription to the state captured by a snapshot.
-        If the snapshot already exists, returns ``ALREADY_EXISTS``. If
-        the requested subscription doesn't exist, returns ``NOT_FOUND``.
-        If the backlog in the subscription is too old -- and the
-        resulting snapshot would expire in less than 1 hour -- then
-        ``FAILED_PRECONDITION`` is returned. See also the
-        ``Snapshot.expire_time`` field. If the name is not provided in
-        the request, the server will assign a random name for this
-        snapshot on the same project as the subscription, conforming to
-        the [resource name format]
-        (https://cloud.google.com/pubsub/docs/admin#resource_names). The
-        generated name is populated in the returned Snapshot object.
-        Note that for REST API requests, you must specify a name in the
-        request.
-
-        Returns:
-            Callable[[~.CreateSnapshotRequest],
-                    ~.Snapshot]:
-                A function that, when called, will call the underlying RPC
-                on the server.
-        """
-        # Generate a "stub function" on-the-fly which will actually make
-        # the request.
-        # gRPC handles serialization and deserialization, so we just need
-        # to pass in the functions for each.
-        if "create_snapshot" not in self._stubs:
-            self._stubs["create_snapshot"] = self.grpc_channel.unary_unary(
-                "/google.pubsub.v1.Subscriber/CreateSnapshot",
-                request_serializer=pubsub.CreateSnapshotRequest.serialize,
-                response_deserializer=pubsub.Snapshot.deserialize,
-            )
-        return self._stubs["create_snapshot"]
 
     @property
     def update_snapshot(
