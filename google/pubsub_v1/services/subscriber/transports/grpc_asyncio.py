@@ -422,10 +422,9 @@ class SubscriberGrpcAsyncIOTransport(SubscriberTransport):
         return self._stubs["modify_ack_deadline"]
 
     @property
-    def acknowledge(
-        self,
-    ) -> Callable[[pubsub.AcknowledgeRequest], Awaitable[empty.Empty]]:
-        r"""Return a callable for the acknowledge method over gRPC.
+    def acknowledge(self) ->Callable[[pubsub.AcknowledgeRequest], Awaitable[
+        empty.Empty]]:
+        """Return a callable for the acknowledge method over gRPC.
 
         Acknowledges the messages associated with the ``ack_ids`` in the
         ``AcknowledgeRequest``. The Pub/Sub system can remove the
