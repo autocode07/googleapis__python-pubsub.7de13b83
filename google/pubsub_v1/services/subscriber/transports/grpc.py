@@ -538,8 +538,9 @@ class SubscriberGrpcTransport(SubscriberTransport):
         return self._stubs["modify_push_config"]
 
     @property
-    def get_snapshot(self) -> Callable[[pubsub.GetSnapshotRequest], pubsub.Snapshot]:
-        r"""Return a callable for the get snapshot method over gRPC.
+    def get_snapshot(self) ->Callable[[pubsub.GetSnapshotRequest], pubsub.Snapshot
+        ]:
+        """Return a callable for the get snapshot method over gRPC.
 
         Gets the configuration details of a snapshot.
         Snapshots are used in <a
